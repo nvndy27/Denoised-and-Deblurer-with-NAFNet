@@ -153,24 +153,6 @@ async def restore(
             if green_increase > 100:
                 color_distorted = True
 
-        score = 85.0
-        if task == "deblur":
-            if var_in > 0:
-                improvement = (var_out - var_in) / var_in
-                score = min(99.0, max(75.0, 75.0 + improvement * 50.0))
-            else:
-                score = 88.0
-        else:
-            if var_in > 0:
-                reduction = (var_in - var_out) / var_in
-                score = min(99.0, max(80.0, 80.0 + reduction * 25.0))
-            else:
-                score = 90.0
-
-        if color_distorted:
-            # Penalize score for visible color artifacts
-            score = max(55.0, score - 20.0)
-
         brightness_in = float(np.mean(img_in)) if img_in is not None else 127.0
         contrast_in = float(np.std(img_in)) if img_in is not None else 40.0
         contrast_out = float(np.std(img_out)) if img_out is not None else 40.0
@@ -187,7 +169,6 @@ async def restore(
                 "X-Inference-Mode": "real",
                 "X-Inference-Time-Ms": f"{inference_time_ms:.1f}",
                 "X-Processing-Device": nafnet_service.device,
-                "X-Quality-Score": f"{score:.1f}",
                 "X-Input-Size-Bytes": str(input_size),
                 "X-Output-Size-Bytes": str(output_size),
                 "X-Brightness-In": f"{brightness_in:.1f}",

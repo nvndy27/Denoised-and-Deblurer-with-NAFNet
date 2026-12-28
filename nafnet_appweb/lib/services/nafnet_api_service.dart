@@ -14,7 +14,6 @@ class DenoiseApiResponse {
   final String inferenceMode;
   final double? inferenceTimeMs;
   final String? processingDevice;
-  final double? qualityScore;
   final int? inputSizeBytes;
   final int? outputSizeBytes;
   final double? brightnessIn;
@@ -29,7 +28,6 @@ class DenoiseApiResponse {
     required this.inferenceMode,
     this.inferenceTimeMs,
     this.processingDevice,
-    this.qualityScore,
     this.inputSizeBytes,
     this.outputSizeBytes,
     this.brightnessIn,
@@ -163,7 +161,6 @@ class NafnetApiService {
         final inferenceMode = response.headers['x-inference-mode'] ?? 'real';
         final inferenceTimeMs = double.tryParse(response.headers['x-inference-time-ms'] ?? '');
         final processingDevice = response.headers['x-processing-device'];
-        final qualityScore = double.tryParse(response.headers['x-quality-score'] ?? '');
         final inputSizeBytes = int.tryParse(response.headers['x-input-size-bytes'] ?? '');
         final outputSizeBytes = int.tryParse(response.headers['x-output-size-bytes'] ?? '');
         final brightnessIn = double.tryParse(response.headers['x-brightness-in'] ?? '');
@@ -183,7 +180,6 @@ class NafnetApiService {
             inferenceMode: inferenceMode,
             inferenceTimeMs: inferenceTimeMs,
             processingDevice: processingDevice,
-            qualityScore: qualityScore,
             inputSizeBytes: inputSizeBytes,
             outputSizeBytes: outputSizeBytes,
             brightnessIn: brightnessIn,
@@ -209,7 +205,6 @@ class NafnetApiService {
             inferenceMode: inferenceMode,
             inferenceTimeMs: inferenceTimeMs,
             processingDevice: processingDevice,
-            qualityScore: qualityScore,
             inputSizeBytes: inputSizeBytes,
             outputSizeBytes: outputSizeBytes,
             brightnessIn: brightnessIn,

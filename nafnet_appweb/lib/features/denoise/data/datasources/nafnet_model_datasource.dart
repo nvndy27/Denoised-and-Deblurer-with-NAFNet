@@ -22,7 +22,6 @@ class NafnetModelDatasourceImpl implements NafnetModelDatasource {
       inferenceMode: response.inferenceMode,
       inferenceTimeMs: response.inferenceTimeMs,
       processingDevice: response.processingDevice,
-      qualityScore: response.qualityScore,
       inputSizeBytes: response.inputSizeBytes,
       outputSizeBytes: response.outputSizeBytes,
       brightnessIn: response.brightnessIn,

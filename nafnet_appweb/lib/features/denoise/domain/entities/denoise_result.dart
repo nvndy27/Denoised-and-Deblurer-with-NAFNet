@@ -5,7 +5,6 @@ class DenoiseResult {
   final String inferenceMode; // 'real' or 'mock'
   final double? inferenceTimeMs;
   final String? processingDevice;
-  final double? qualityScore;
   final int? inputSizeBytes;
   final int? outputSizeBytes;
   final double? brightnessIn;
@@ -22,7 +21,6 @@ class DenoiseResult {
     required this.inferenceMode,
     this.inferenceTimeMs,
     this.processingDevice,
-    this.qualityScore,
     this.inputSizeBytes,
     this.outputSizeBytes,
     this.brightnessIn,
@@ -35,6 +33,6 @@ class DenoiseResult {
 
   @override
   String toString() {
-    return 'DenoiseResult(original: $originalImagePath, output: $outputImagePath, processedAt: $processedAt, inferenceMode: $inferenceMode, inferenceTimeMs: $inferenceTimeMs, device: $processingDevice, score: $qualityScore, inputSize: $inputSizeBytes, outputSize: $outputSizeBytes, brightnessIn: $brightnessIn, contrastIn: $contrastIn, contrastOut: $contrastOut, lapVarIn: $lapVarIn, lapVarOut: $lapVarOut, colorDistortion: $colorDistortion)';
+    return 'DenoiseResult(original: $originalImagePath, output: $outputImagePath, processedAt: $processedAt, inferenceMode: $inferenceMode, inferenceTimeMs: $inferenceTimeMs, device: $processingDevice, inputSize: $inputSizeBytes, outputSize: $outputSizeBytes, brightnessIn: $brightnessIn, contrastIn: $contrastIn, contrastOut: $contrastOut, lapVarIn: $lapVarIn, lapVarOut: $lapVarOut, colorDistortion: $colorDistortion)';
   }
 }

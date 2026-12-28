@@ -19,7 +19,6 @@ app.add_middleware(
     expose_headers=[
         "X-Inference-Time-Ms",
         "X-Processing-Device",
-        "X-Quality-Score",
         "X-Input-Size-Bytes",
         "X-Output-Size-Bytes",
         "X-Inference-Mode",
@@ -32,7 +31,6 @@ app.add_middleware(
         "X-Color-Distortion",
         "x-inference-time-ms",
         "x-processing-device",
-        "x-quality-score",
         "x-input-size-bytes",
         "x-output-size-bytes",
         "x-inference-mode",
@@ -66,6 +64,12 @@ def startup_event() -> None:
         except Exception as e:
             logger = logging.getLogger("app.main")
             logger.error(f"Failed to pre-load NAFNet model at startup: {e}")
+
+
+@app.get("/")
+def root() -> dict:
+    """Landing response so opening the deployed URL does not return 404."""
+    return {"name": APP_NAME, "docs": "/docs", "health": "/health"}
 
 
 app.include_router(denoise_router, prefix=API_PREFIX)

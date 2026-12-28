@@ -99,9 +99,11 @@ class _ResultPageState extends State<ResultPage> {
       }
     }
 
-    // Quality Score label
-    final qualityLabel = isDenoise ? 'Độ mịn hình ảnh' : 'Độ nét chi tiết';
-    final scoreValue = result.qualityScore != null ? '${result.qualityScore!.toStringAsFixed(1)}/100' : 'N/A';
+    // Measured sharpness (variance of the Laplacian), before -> after.
+    // This is not a quality score: without a clean reference image there is no PSNR/SSIM.
+    final sharpnessValue = result.lapVarIn != null && result.lapVarOut != null
+        ? '${result.lapVarIn!.toStringAsFixed(1)} → ${result.lapVarOut!.toStringAsFixed(1)}'
+        : 'N/A';
 
     // Calculate dynamic analysis points
     final double brIn = result.brightnessIn ?? 127.0;
@@ -115,13 +117,11 @@ class _ResultPageState extends State<ResultPage> {
     final List<String> strengths = [];
     final List<String> limitations = [];
 
-    final double score = result.qualityScore ?? 85.0;
-    
     // Objective scientific insight generation
     final String aiInsight = isDenoise
         ? (lVarIn < 15.0
             ? 'Ảnh gốc có mức nhiễu hạt nền rất thấp. Mô hình thực hiện lọc mịn vi mô để bảo toàn tối đa kết cấu bề mặt nguyên bản.'
-            : (score >= 90.0
+            : (reductionPct >= 40.0 && !(result.colorDistortion ?? false)
                 ? 'Khử nhiễu hiệu quả (chỉ số nhiễu Laplacian giảm ${reductionPct.toStringAsFixed(1)}%). Triệt tiêu phần lớn nhiễu hạt tần số cao trong khi vẫn cố gắng duy trì độ sắc nét ranh giới vật thể.'
                 : 'Khử nhiễu hạt ở mức trung bình. Thuật toán giữ lại một phần kết cấu hạt mịn ở các vùng chi tiết phức tạp để tránh gây hiện tượng bệt ảnh phi vật lý.'))
         : (lVarIn > 150.0
@@ -381,13 +381,13 @@ class _ResultPageState extends State<ResultPage> {
             mainAxisSpacing: 6,
             crossAxisSpacing: 6,
             children: [
-              // 1. Quality score
+              // 1. Sharpness
               _buildMetricItem(
                 context,
                 icon: Icons.high_quality_outlined,
                 color: Colors.amber,
-                label: qualityLabel,
-                value: scoreValue,
+                label: 'Độ nét (Laplacian)',
+                value: sharpnessValue,
               ),
               // 2. Inference time
               _buildMetricItem(

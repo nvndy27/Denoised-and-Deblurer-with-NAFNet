@@ -37,6 +37,8 @@ backend/
 
 ## Cài thư viện
 
+Dùng Python 3.13 (các phiên bản trong `requirements.txt` đã được chạy thử với bản này).
+
 Chạy tại thư mục `backend`, không chạy trong `backend/NAFNet`:
 
 ```powershell
@@ -56,7 +58,7 @@ backend/weights/nafnet_sidd_width64.pth
 backend/weights/nafnet_custom.pth
 ```
 
-Nếu chưa có checkpoint hoặc NAFNet lỗi, backend sẽ tự fallback sang mock denoise để không crash.
+Nếu thiếu checkpoint, backend trả lỗi 503 kèm tên file còn thiếu, không tạo ảnh giả.
 
 ## Chạy API
 
@@ -77,8 +79,8 @@ http://127.0.0.1:8000/docs
 ```text
 GET  /api/health
 GET  /api/models
-POST /api/denoise
-POST /api/denoise-json
+POST /api/restore
+POST /api/restore-json
 GET  /api/outputs/{filename}
 ```
 
@@ -87,7 +89,7 @@ GET  /api/outputs/{filename}
 Trả file ảnh trực tiếp:
 
 ```bash
-curl -X POST "http://127.0.0.1:8000/api/denoise" \
+curl -X POST "http://127.0.0.1:8000/api/restore" \
   -F "file=@test.jpg" \
   --output output.png
 ```
@@ -95,9 +97,9 @@ curl -X POST "http://127.0.0.1:8000/api/denoise" \
 Trả JSON:
 
 ```bash
-curl -X POST "http://127.0.0.1:8000/api/denoise-json" \
+curl -X POST "http://127.0.0.1:8000/api/restore-json" \
   -F "file=@test.jpg" \
-  -F "model_name=nafnet_sidd_width32"
+  -F "task=denoise"
 ```
 
 ## Flutter base URL

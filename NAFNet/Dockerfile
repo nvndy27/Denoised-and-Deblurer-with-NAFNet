@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+FROM python:3.13-slim
 
 # Install system dependencies required by OpenCV and PyTorch
 RUN apt-get update && apt-get install -y \
@@ -17,7 +17,11 @@ WORKDIR /app
 
 # Copy requirements and install python packages
 COPY --chown=user ./requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir --upgrade -r /app/requirements.txt
+# CPU-only PyTorch first: the default Linux wheel pulls in several GB of CUDA
+# libraries that a CPU Space never uses.
+RUN pip install --no-cache-dir torch==2.16.0 torchvision==0.29.2 \
+    --index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir -r /app/requirements.txt
 
 # Copy all project files and set ownership
 COPY --chown=user . /app
